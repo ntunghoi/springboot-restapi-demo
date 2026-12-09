@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Min;
 
 @RestController
 @RequestMapping("/lucky-number")
@@ -34,9 +35,9 @@ public class LuckyNumberController {
       @ApiResponse(responseCode = "400", description = "Value of the to parameter must be equal or greater than value of the from parameter")
   })
   public ResponseEntity<LuckyNumberResponse> getMethodName(
-      @Parameter(description = "Minimum value of the lucky number generated", example = "10") @RequestParam(defaultValue = "1", required = false) int from,
-      @Parameter(description = "Maximum value of the lucky number generated", example = "100") @RequestParam(defaultValue = "100", required = false) int to) {
-    if ((from < 0) || (to <= 0) || (from >= to)) {
+      @Parameter(description = "Minimum value of the lucky number generated", example = "10") @RequestParam(defaultValue = "1", required = false) @Min(1) int from,
+      @Parameter(description = "Maximum value of the lucky number generated", example = "100") @RequestParam(defaultValue = "100", required = false) @Min(1) int to) {
+    if (from >= to) {
       return ResponseEntity.status(400).build();
     }
 
