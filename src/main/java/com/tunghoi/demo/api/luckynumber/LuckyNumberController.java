@@ -1,7 +1,5 @@
 package com.tunghoi.demo.api.luckynumber;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
