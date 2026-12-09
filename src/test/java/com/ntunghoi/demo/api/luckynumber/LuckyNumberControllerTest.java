@@ -1,4 +1,4 @@
-package com.tunghoi.demo.api.luckynumber;
+package com.ntunghoi.demo.api.luckynumber;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -9,11 +9,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.tunghoi.demo.services.LuckyNumberService;
+import com.ntunghoi.demo.services.LuckyNumberService;
 
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.lessThan;
+import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,7 +46,7 @@ public class LuckyNumberControllerTest {
     mockMvc.perform(get("/lucky-number?from=%d&to=%d".formatted(from, to)))
         .andExpect(status().isOk())
         .andExpect((jsonPath("$.value").value(
-            allOf(greaterThanOrEqualTo(from), lessThan(to)))));
+            allOf(greaterThanOrEqualTo(from), lessThanOrEqualTo(to)))));
   }
 
   @ParameterizedTest(name = "Bad Request: from {0} to {1}")

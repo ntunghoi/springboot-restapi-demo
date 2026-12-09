@@ -1,4 +1,4 @@
-package com.tunghoi.demo.api.luckynumber;
+package com.ntunghoi.demo.api.luckynumber;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 

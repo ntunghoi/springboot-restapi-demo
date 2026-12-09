@@ -1,4 +1,4 @@
-package com.tunghoi.demo.api.luckynumber;
+package com.ntunghoi.demo.api.luckynumber;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.tunghoi.demo.configuration.OpenApiConfig;
-import com.tunghoi.demo.services.LuckyNumberService;
+import com.ntunghoi.demo.configuration.OpenApiConfig;
+import com.ntunghoi.demo.services.LuckyNumberService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
