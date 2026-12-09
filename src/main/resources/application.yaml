@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: demo
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
